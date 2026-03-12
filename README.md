@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Abelohost Test Task
+Веб-приложение, разработанное с использованием публичного API DummyJSON, реализующее функционал авторизации пользователей и отображения списка товаров.
 
-## Getting Started
+## Функциональность
+- авторизация пользователя с валидацией формы
+- обработка ошибок при авторизации
+- редирект на главную страницу после успешного входа
+- получение и отображение списка товаров
+- отображение 12 карточек товаров
+- вывод изображения, названия, категории и цены товара
+- отображение кнопки `Add to cart` для авторизованного пользователя
+- отображение в header ссылки `Login` для неавторизованного пользователя
+- отображение имени, фамилии и кнопки `Logout` для авторизованного пользователя
+- отображение текущего года в footer
+- отображение email пользователя в footer после авторизации
+- индикаторы загрузки и обработка ошибок API
+- адаптивный интерфейс
 
-First, run the development server:
+## Стек
+- Next.js
+- React
+- TypeScript
+- SCSS / CSS Modules
+- Docker
+- Zustand
+- Axios
+- Prettier
+- ESLint
+- Stylelint
 
+## Запуск локально
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+Открыть: `http://localhost:3000`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Запуск через Docker
+```bash
+docker build -t abelohost-test .
+docker run -p 3000:3000 abelohost-test
+```
+Открыть: `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Preview
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Login page
+![Login page](./screenshots/login-page.jpg)
 
-## Learn More
+### Main page
+![Main page](./screenshots/main-page.jpg)
 
-To learn more about Next.js, take a look at the following resources:
+## Ответы на вопросы
+1. Какие сложности, если они были, возникли при выполнении тестового задания?
+Основная сложность возникла на этапе Docker-сборки и запуска приложения в контейнере. После сборки приложение запускалось, но внешние изображения, загружаемые через next/image, не отображались корректно. В процессе отладки удалось определить, что проблема связана с конфигурацией Next.js в финальном Docker-образе, после чего решение было скорректировано.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. Как вы оцениваете полноту и качество своей реализации?
+Считаю, что реализация покрывает основные функциональные и технические требования тестового задания: авторизацию, отображение товаров, условный рендеринг элементов интерфейса в зависимости от состояния пользователя, адаптивность, обработку загрузки и ошибок, а также запуск приложения через Docker.
+При реализации я старалась сохранять код читаемым и структурированным, использовать типизацию, разделять ответственность между частями приложения и придерживаться принципов KISS и DRY в рамках объёма тестового задания.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Если бы это был production-проект и у вас было больше времени, какие изменения или доработки вы бы внесли?
+Если бы это был production-проект, я бы добавила тестовое покрытие для ключевых пользовательских сценариев, улучшила обработку edge cases и пользовательских сообщений об ошибках, а также расширила слой работы с API для более удобного масштабирования. Дополнительно можно было бы доработать UX загрузочных состояний и конфигурацию окружения для разных сценариев деплоя.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. Уточните, пожалуйста, использовали ли вы ИИ при выполнении и если использовали, то для чего конкретно.
+Да, использовала ИИ как вспомогательный инструмент при отладке Docker-конфигурации и проверке отдельных решений в процессе разработки. Основная реализация, сборка интерфейса и финальная проверка результата выполнялись мной самостоятельно.

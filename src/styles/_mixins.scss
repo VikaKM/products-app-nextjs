@@ -1,0 +1,26 @@
+@use './variables' as *;
+
+@mixin container {
+  width: 100%;
+  max-width: calc(#{$container-width} + (#{$container-padding} * 2));
+  margin: 0 auto;
+  padding: 0 $container-padding;
+}
+
+@mixin mobile {
+  @media (width <= 767px) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (width >= 768px) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (width >= 1024px) {
+    @content;
+  }
+}

@@ -1,0 +1,20 @@
+.nav {
+  border-bottom: 1px solid #dfe3e8;
+  background-color: #fff;
+}
+
+.list {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.link {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  color: #2b2d42;
+  font-size: 14px;
+}
